@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainrot Trade Hub & Make Friends</title>
+<style>
+:root{--bg:#09090d;--panel:#14141b;--panel2:#1b1b24;--red:#ff3048;--red2:#b80e2a;--muted:#a5a5b3;--line:#2b2b36;--white:#f7f7fb;--green:#47d7a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#42101c 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#09090deF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--red),#790d22);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 24px #ff304833}
+.brand span{color:var(--red)}nav{display:flex;gap:6px;flex-wrap:wrap}nav button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px}nav button.active,nav button:hover{color:white;background:#28121a;border-color:#5d1b2b}
+.primary{border:0;background:linear-gradient(135deg,var(--red),var(--red2));color:white;font-weight:800;padding:11px 16px;border-radius:11px;box-shadow:0 7px 20px #ff304826}.primary:hover{filter:brightness(1.1)}
+.hero{padding:52px 0 30px;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}.eyebrow{color:#ff7788;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-2px;margin:10px 0 14px}.hero h1 span{color:var(--red)}.lead{color:#b9b9c5;max-width:650px;font-size:17px}
+.hero-card{background:linear-gradient(145deg,#25121a,#14141b 70%);border:1px solid #572132;border-radius:20px;padding:22px;box-shadow:0 18px 60px #0008}.hero-card .big{font-size:52px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+.notice{margin:8px 0 24px;padding:12px 15px;border:1px solid #5a2733;background:#211117;border-radius:12px;color:#e9cbd0;font-size:13px}.notice b{color:#ff8796}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:26px 0 15px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--panel);color:#c8c8d1;border-radius:999px;padding:7px 12px}.chip.active{border-color:var(--red);background:#35121b;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(160deg,#191922,#111117);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.card:hover{border-color:#6b2638}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.avatar{width:42px;height:42px;border-radius:13px;background:#35131d;display:grid;place-items:center;font-size:23px;flex-shrink:0}.tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;padding:5px 8px;border-radius:999px;background:#32131d;color:#ff8796}.tag.free{background:#103026;color:#69e5b4}.item-emoji{font-size:38px;margin:16px 0 6px}.card h3{margin:4px 0;font-size:18px}.card p{margin:5px 0;color:#b5b5c0}.meta{font-size:12px;color:#858593;margin:12px 0}.card-actions{display:flex;gap:8px;margin-top:14px}.card-actions button{flex:1}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.panel h3{margin-top:0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c7c7d0;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#0d0d13;border:1px solid #373743;color:white;border-radius:10px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}.field textarea{min-height:86px;resize:vertical}
+.chatbox{height:320px;overflow:auto;background:#0c0c12;border:1px solid var(--line);border-radius:12px;padding:12px}.msg{padding:9px 11px;background:#1c1c26;border-radius:11px;margin:8px 0;max-width:88%}.msg.mine{margin-left:auto;background:#401522}.msg small{display:block;color:#aaa;font-size:11px}.chat-send{display:flex;gap:8px;margin-top:10px}.chat-send input{flex:1;min-width:0;background:#0d0d13;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}
+.profile{display:flex;align-items:center;gap:14px}.profile .avatar{width:64px;height:64px;font-size:32px}.empty{padding:35px;text-align:center;border:1px dashed #454550;border-radius:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0 38px;color:#888895;font-size:13px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:30}.modal.open{display:grid}.modalbox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#17171f;border:1px solid #552131;border-radius:18px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{background:transparent;border:0;color:white;font-size:24px}
+.page{display:none}.page.active{display:block}.discord{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:white;background:#5865f2;padding:10px 14px;border-radius:10px;font-weight:800}.smallprint{font-size:12px;color:#888895}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;overflow:auto}.top>.primary{margin-left:auto}}
+@media(max-width:520px){.wrap{padding:0 14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero-card{padding:17px}.section-head{align-items:start;flex-direction:column}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">🧠</div><div> BRAINROT <span>TRADE HUB</span><div style="font-size:10px;color:#999;letter-spacing:1.3px;font-weight:700">TRADE • GIVE • MAKE FRIENDS</div><div style="font-size:11px;color:#ff8796;font-weight:800;margin-top:3px">OWNER: mjkillerbaby</div></div></div>
+ <nav id="nav"><button class="active" data-page="home">Home</button><button data-page="trade">Trade</button><button data-page="free">Free Brainrots</button><button data-page="community">Community</button><button data-page="profile">My Profile</button></nav>
+ <button class="primary" id="postBtn">＋ Create post</button>
+</div></header>
+<main class="wrap">
+<section class="page active" id="home">
+ <div class="hero"><div><div class="eyebrow">The community starts here</div><h1>TRADE BRAINROTS.<br><span>MAKE FRIENDS.</span></h1><p class="lead">Meet players, find trades, share free giveaways, and build your Brainrot crew. Be fair, be kind, and keep your Roblox account safe.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="primary" onclick="showPage('trade')">Explore trades</button><button class="ghost" onclick="showPage('community')">Join the community ↓</button></div></div>
+ <div class="hero-card"><div class="big">🔥🧠</div><h2 style="margin:3px 0 5px">Your hub. Your people.</h2><div class="muted">A fan-made place for Steal a Brainrot players to connect.</div><div class="stats"><div class="stat"><b id="tradeCount">3</b><small>Trade posts</small></div><div class="stat"><b id="freeCount">2</b><small>Giveaways</small></div><div class="stat"><b>∞</b><small>New friends</small></div></div></div></div>
+ <div class="notice"><b>Prototype notice:</b> Posts and chat you create are saved only in this browser on this device. They are not yet shared with other players. Never share your Roblox password, verification codes, or personal information.</div>
+ <div class="section-head"><div><div class="eyebrow">Fresh from the hub</div><h2>Featured posts</h2></div><button class="ghost" onclick="showPage('trade')">See all posts →</button></div>
+ <div class="grid" id="featured"></div>
+</section>
+<section class="page" id="trade">
+ <div class="section-head"><div><div class="eyebrow">Find your next swap</div><h2>Brainrot trading</h2><div class="muted">Browse offers and post what you're looking for.</div></div><button class="primary" onclick="openModal('trade')">＋ Post a trade</button></div>
+ <div class="filters"><button class="chip active" data-filter="all">All posts</button><button class="chip" data-filter="trade">Trade offers</button><button class="chip" data-filter="request">Looking for</button></div>
+ <div class="grid" id="tradeList" style="margin-top:15px"></div>
+</section>
+<section class="page" id="free">
+ <div class="section-head"><div><div class="eyebrow">Give a little, make a friend</div><h2>Free Brainrot giveaways</h2><div class="muted">No trade required. Always confirm the in-game handoff safely.</div></div><button class="primary" onclick="openModal('free')">＋ Give away</button></div>
+ <div class="grid" id="freeList"></div>
+</section>
+<section class="page" id="community">
+ <div class="section-head"><div><div class="eyebrow">Find your people</div><h2>Community & chat</h2></div></div>
+ <div class="two"><div class="panel"><h3>💬 Hub chat</h3><div class="smallprint" style="margin-bottom:10px">Local demo chat — messages stay on this device until a shared backend is connected.</div><div class="chatbox" id="chatbox"></div><div class="chat-send"><input id="chatInput" maxlength="240" placeholder="Say something friendly…"><button class="primary" id="sendMsg">Send</button></div></div>
+ <div class="panel"><h3>🎮 Join our Discord</h3><p class="muted">A Discord invite link can connect players from anywhere. Add your server invite below when you have one.</p> <div class="field"><label>Discord invite URL</label><input id="discordUrl" placeholder="https://discord.gg/your-invite"></div><button class="primary" id="discordBtn" type="button" style="margin-bottom:14px">Save Discord invite</button><br><a class="discord" id="discordJoin" href="https://discord.gg/RjG7Gpkgr" target="_blank" rel="noopener">Join our Discord community ↗</a><p id="discordStatus" class="smallprint">Discord invite added by the owner.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>🤝 Community rules</h3><ul class="muted" style="padding-left:20px"><li>Be respectful. No bullying or harassment.</li><li>No scams, fake giveaways, or impersonation.</li><li>Never ask for passwords or verification codes.</li><li>Confirm every trade inside Roblox before handing anything over.</li><li>Report suspicious behavior to moderators.</li></ul></div></div>
+</section>
+<section class="page" id="profile">
+ <div class="section-head"><div><div class="eyebrow">Your player card</div><h2>My profile</h2></div></div>
+ <div class="panel"><div class="profile"><div class="avatar">😎</div><div><h3 id="profileName" style="margin:0">New Hub Player</h3><div class="muted">Brainrot Trade Hub member</div></div></div>
+ <div class="field"><label>Display name (do not use your password)</label><input id="displayName" maxlength="24" placeholder="Your player nickname"></div><div class="field"><label>About me</label><textarea id="aboutMe" maxlength="160" placeholder="Tell the community what Brainrots you like…"></textarea></div><button class="primary" id="saveProfile">Save profile</button><p class="smallprint">This demo profile is stored only in this browser. Public profiles need secure sign-in and a shared database.</p></div>
+</section>
+</main>
+<footer><div class="wrap footrow"><div><b>🧠 Brainrot Trade Hub & Make Friends</b><div>Fan-made community concept. Not affiliated with Roblox or the game creators.</div></div><div><b style="color:#ff8796">Owner: mjkillerbaby</b><br>Play fair • Stay safe • Make friends</div></div></footer>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle" style="margin:0">Create a post</h2><button class="close" id="closeModal">×</button></div>
+ <form id="postForm"><div class="field"><label>Post type</label><select id="postType"><option value="trade">Trade offer</option><option value="request">Looking for</option><option value="free">Free giveaway</option></select></div>
+ <div class="field"><label>Brainrot name</label><input id="brainrotName" maxlength="50" required placeholder="e.g. Your Brainrot name"></div>
+ <div class="field"><label>Emoji (optional)</label><input id="brainrotEmoji" maxlength="4" placeholder="🧠"></div>
+ <div class="field"><label>What do you want? (write “Free” for a giveaway)</label><input id="wantText" maxlength="100" placeholder="e.g. Open to offers"></div>
+ <div class="field"><label>Your display name</label><input id="postUser" maxlength="24" placeholder="Hub nickname"></div>
+ <div class="field"><label>Extra details</label><textarea id="postDetails" maxlength="180" placeholder="Add details. Never include passwords or private info."></textarea></div>
+ <button class="primary" style="width:100%">Publish on this device</button><p class="smallprint">Demo only: this post is not published to a public server.</p></form></div></div>
+<script>
+const seed=[
+ {id:1,type:'trade',name:'Example Brainrot A',emoji:'🦈',want:'Open to fair offers',user:'PixelPilot',details:'Just an example listing. Agree on the trade in Roblox.',time:'Sample post'},
+ {id:2,type:'trade',name:'Example Brainrot B',emoji:'🐸',want:'Looking for a swap',user:'RedNova',details:'Add your own trade post to replace this sample.',time:'Sample post'},
+ {id:3,type:'request',name:'Example Brainrot C',emoji:'🦄',want:'Any fair offer',user:'MangoMax',details:'Looking for this one. Message through the community once live.',time:'Sample post'},
+ {id:4,type:'free',name:'Example free giveaway',emoji:'🎁',want:'Free — no trade needed',user:'KindKoala',details:'Example giveaway. Confirm the handoff in-game.',time:'Sample post'},
+ {id:5,type:'free',name:'Another free example',emoji:'🐼',want:'Free for a new player',user:'LuckyLime',details:'Sample only; this is not a real offer.',time:'Sample post'}
+];
+let posts=JSON.parse(localStorage.getItem('bth_posts')||'null')||seed;
+let messages=JSON.parse(localStorage.getItem('bth_chat')||'null')||[{user:'Hub Guide',text:'Welcome! Be kind, trade fairly, and never share your Roblox password.'},{user:'PixelPilot',text:'Who is excited to meet new players? 👋'}];
+let filter='all';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('bth_posts',JSON.stringify(posts));localStorage.setItem('bth_chat',JSON.stringify(messages))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(p){let free=p.type==='free';return `<article class="card"><div class="card-top"><div class="avatar">${safe(p.emoji||'🧠')}</div><span class="tag ${free?'free':''}">${free?'Free giveaway':p.type==='request'?'Looking for':'Trade offer'}</span></div><div class="item-emoji">${safe(p.emoji||'🧠')}</div><h3>${safe(p.name)}</h3><p>${safe(p.want||'Open to offers')}</p><div class="meta">Posted by <b>${safe(p.user||'Hub Player')}</b> · ${safe(p.time||'Just now')}</div><p>${safe(p.details||'')}</p><div class="card-actions"><button class="primary" onclick="alert('This demo has no player-to-player messaging yet. Join the shared community once it is connected.')">${free?'I’m interested':'View offer'}</button></div></article>`}
+function render(){let trades=posts.filter(p=>p.type!=='free');$('tradeList').innerHTML=trades.filter(p=>filter==='all'||p.type===filter).map(card).join('')||'<div class="empty">No posts yet. Be the first to post!</div>';$('freeList').innerHTML=posts.filter(p=>p.type==='free').map(card).join('')||'<div class="empty">No giveaways posted yet.</div>';$('featured').innerHTML=posts.slice(-3).reverse().map(card).join('');$('tradeCount').textContent=posts.filter(p=>p.type!=='free').length;$('freeCount').textContent=posts.filter(p=>p.type==='free').length}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+function openModal(type){$('postType').value=type||'trade';$('modalTitle').textContent=type==='free'?'Post a free giveaway':'Create a post';$('modal').classList.add('open')}
+$('postBtn').onclick=()=>openModal('trade');$('closeModal').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
+$('postForm').onsubmit=e=>{e.preventDefault();let type=$('postType').value;posts.unshift({id:Date.now(),type,name:$('brainrotName').value.trim(),emoji:$('brainrotEmoji').value.trim()||'🧠',want:type==='free'?'Free — no trade needed':$('wantText').value.trim()||'Open to offers',user:$('postUser').value.trim()||'Hub Player',details:$('postDetails').value.trim(),time:'Just now'});save();render();$('postForm').reset();$('modal').classList.remove('open');showPage(type==='free'?'free':'trade')};
+function renderChat(){$('chatbox').innerHTML=messages.map(m=>`<div class="msg"><b>${safe(m.user)}</b><div>${safe(m.text)}</div><small>Saved on this device</small></div>`).join('');$('chatbox').scrollTop=$('chatbox').scrollHeight}
+function send(){let text=$('chatInput').value.trim();if(!text)return;let user=localStorage.getItem('bth_name')||'Hub Player';messages.push({user,text});messages=messages.slice(-80);save();$('chatInput').value='';renderChat()}
+$('sendMsg').onclick=send;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('saveProfile').onclick=()=>{let name=$('displayName').value.trim()||'New Hub Player';localStorage.setItem('bth_name',name);localStorage.setItem('bth_about',$('aboutMe').value);$('profileName').textContent=name;alert('Profile saved on this device.')};
+$('displayName').value=localStorage.getItem('bth_name')||'';$('aboutMe').value=localStorage.getItem('bth_about')||'';if(localStorage.getItem('bth_name'))$('profileName').textContent=localStorage.getItem('bth_name');
+$('discordBtn').onclick=()=>{let url=$('discordUrl').value.trim();if(!/^https:\/\/(discord\.gg|discord\.com\/invite)\//i.test(url)){ $('discordStatus').textContent='Enter a valid Discord invite URL beginning with https://discord.gg/';return}localStorage.setItem('bth_discord',url);$('discordJoin').href=url;$('discordStatus').textContent='Invite saved on this device.'};
+let oldInvite=localStorage.getItem('bth_discord')||'https://discord.gg/RjG7Gpkgr';if(oldInvite){$('discordUrl').value=oldInvite;$('discordJoin').href=oldInvite;$('discordStatus').textContent='Invite saved on this device.'}
+render();renderChat();
+</script>
+</body></html>
