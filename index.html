@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);margin-top:55px;padding:25px 0 38px;colo
  <button class="primary" style="width:100%">Publish on this device</button><p class="smallprint">Demo only: this post is not published to a public server.</p></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_URL='https://hhwgoqjzftfvmzhidlsn.supabase.co';
 const SUPABASE_ANON_KEY='YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
 const supabaseConfigured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
 const supabaseClient=supabaseConfigured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
